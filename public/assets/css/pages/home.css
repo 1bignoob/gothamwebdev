@@ -455,6 +455,12 @@
 }
 
 @media (max-width: 1000px) {
+  .hero-image-frame img,
+  .performance-visual > img {
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
   .home-hero-grid {
     grid-template-columns: 1fr 0.9fr;
     gap: 2rem;
@@ -531,10 +537,6 @@
 
   .performance-grid {
     gap: 2.2rem;
-  }
-
-  .performance-visual > img {
-    aspect-ratio: 1.2;
   }
 
   .principle-grid {

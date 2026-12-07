@@ -715,6 +715,12 @@
 }
 
 @media (max-width: 900px) {
+  .marketing-hero-visual img,
+  .image-panel img {
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
   .service-grid,
   .industry-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
