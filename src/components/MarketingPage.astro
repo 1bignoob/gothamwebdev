@@ -68,7 +68,7 @@ const pageFAQs = page.service
       <div class="container">
         <div class="section-heading-row"><div><p class="eyebrow">Plan, build, support</p><h2 class="section-title">Services for every stage of your website.</h2></div></div>
         <div class="service-grid">
-          {services.map((service, index) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} number={String(index + 1).padStart(2, "0")} />)}
+          {services.map((service) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} />)}
         </div>
       </div>
     </section>
@@ -79,8 +79,8 @@ const pageFAQs = page.service
       <div class="container">
         <p class="eyebrow">Industry experience</p><h2 class="section-title">Start with the needs of your customers.</h2>
         <div class="industry-grid">
-          {industries.map((industry, index) => (
-            <a class="industry-card" href={url(`industries/${industry.slug}/`)}><span class="industry-index">0{index + 1}</span><h3>{industry.title}</h3><p>{industry.challenge}</p><span class="text-link">Explore this industry →</span></a>
+          {industries.map((industry) => (
+            <a class="industry-card" href={url(`industries/${industry.slug}/`)}><h3>{industry.title}</h3><p>{industry.challenge}</p><span class="text-link">Explore this industry →</span></a>
           ))}
         </div>
       </div>
@@ -96,7 +96,7 @@ const pageFAQs = page.service
             <section class="area-group" aria-labelledby={`region-${region.replaceAll(" ", "-")}`}>
               <h3 id={`region-${region.replaceAll(" ", "-")}`}>{region}</h3>
               <div class="area-chip-grid">
-                {serviceAreas.filter((area) => area.region === region).map((area) => <a class="area-chip" href={url(`areas-we-serve/${area.slug}/`)}>{area.title}<span aria-hidden="true">↗</span></a>)}
+                {serviceAreas.filter((area) => area.region === region).map((area) => <a class="area-chip" href={url(`areas-we-serve/${area.slug}/`)}>{area.title}</a>)}
               </div>
             </section>
           ))}
@@ -126,12 +126,12 @@ const pageFAQs = page.service
       <section class="section-block section-tint">
         <div class="container">
           <p class="eyebrow">What we can work on</p><h2 class="section-title">A scope shaped around what you need.</h2>
-          <ul class="deliverable-grid">{page.service.deliverables.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
+          <ul class="deliverable-grid">{page.service.deliverables.map((item) => <li>{item}</li>)}</ul>
         </div>
       </section>
       <section class="section-block">
         <div class="container"><p class="eyebrow">Our approach</p><h2 class="section-title">A clear process, from first conversation to launch.</h2><div class="process-grid">
-          {["Discovery & planning", "Design & development", "Testing & launch", "Ongoing support"].map((item, index) => <article class="process-step"><span>0{index + 1}</span><h3>{item}</h3><p>{["We clarify goals, audiences, content and project scope.", "We shape the experience and build it for the agreed requirements.", "We review key pages, devices, accessibility and launch details.", "Choose follow-up support that fits your site and team."][index]}</p></article>)}
+          {["Discovery & planning", "Design & development", "Testing & launch", "Ongoing support"].map((item, index) => <article class="process-step"><h3>{item}</h3><p>{["We clarify goals, audiences, content and project scope.", "We shape the experience and build it for the agreed requirements.", "We review key pages, devices, accessibility and launch details.", "Choose follow-up support that fits your site and team."][index]}</p></article>)}
         </div></div>
       </section>
       <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Service questions</p><h2 class="section-title">Know what to expect.</h2></div><FAQList items={pageFAQs} /></div></section>
@@ -147,7 +147,7 @@ const pageFAQs = page.service
       </div></section>
       <section class="section-block section-tint"><div class="container">
         <p class="eyebrow">A useful website can include</p><h2 class="section-title">The details your customers look for.</h2>
-        <ul class="deliverable-grid">{page.industry.focus.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
+        <ul class="deliverable-grid">{page.industry.focus.map((item) => <li>{item}</li>)}</ul>
       </div></section>
       <section class="section-block"><div class="container"><p class="eyebrow">Relevant services</p><h2 class="section-title">Support for your next step.</h2><div class="service-grid">{selectedServices.map((service) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} />)}</div></div></section>
       <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Industry questions</p><h2 class="section-title">A few things business owners ask.</h2></div><FAQList items={pageFAQs} /></div></section>
@@ -161,7 +161,7 @@ const pageFAQs = page.service
         <ul class="location-focus">{page.location.focus.map((item) => <li>{item}</li>)}</ul>
       </div></section>
       <section class="section-block section-tint"><div class="container"><p class="eyebrow">Related services</p><h2 class="section-title">Support for local businesses.</h2><div class="service-grid">{selectedServices.map((service) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} />)}</div></div></section>
-      <section class="section-block"><div class="container area-chip-grid">{serviceAreas.filter((area) => area.region === page.location?.region && area.slug !== page.location?.slug).map((area) => <a class="area-chip" href={url(`areas-we-serve/${area.slug}/`)}>{area.title}<span aria-hidden="true">↗</span></a>)}</div></section>
+      <section class="section-block"><div class="container area-chip-grid">{serviceAreas.filter((area) => area.region === page.location?.region && area.slug !== page.location?.slug).map((area) => <a class="area-chip" href={url(`areas-we-serve/${area.slug}/`)}>{area.title}</a>)}</div></section>
       <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Service-area questions</p><h2 class="section-title">Working with businesses in {page.location.title}.</h2></div><FAQList items={pageFAQs} /></div></section>
     </>
   )}
@@ -189,7 +189,7 @@ const pageFAQs = page.service
         <div class="split-copy"><p class="eyebrow">How we work</p><h2 class="section-title">Clear communication. Useful technology.</h2><p>We focus on custom development instead of one-size-fits-all templates, straightforward collaboration and maintainable solutions that fit the needs of small and midsize businesses.</p><p>Our work is designed to be fast, responsive and search-friendly. We explain scope, ownership and ongoing support before a project begins.</p></div>
         <div class="image-panel"><img src={url("assets/img/home-office-with-desktop-laptop-tablet.png")} alt="Desktop, laptop and tablet in a home office" width="1200" height="800" loading="lazy" /></div>
       </div></section>
-      <section class="section-block section-tint"><div class="container"><p class="eyebrow">From first call to ongoing care</p><h2 class="section-title">A process that keeps you in the loop.</h2><div class="process-grid">{["Discovery & planning", "Design & development", "Testing & launch", "Ongoing support"].map((item, index) => <article class="process-step"><span>0{index + 1}</span><h3>{item}</h3><p>{["We learn about your customers, goals and constraints.", "We develop a clear direction and build the agreed scope.", "We check key pages and prepare a careful handoff.", "We can continue with hosting, maintenance or content support."][index]}</p></article>)}</div></div></section>
+      <section class="section-block section-tint"><div class="container"><p class="eyebrow">From first call to ongoing care</p><h2 class="section-title">A process that keeps you in the loop.</h2><div class="process-grid">{["Discovery & planning", "Design & development", "Testing & launch", "Ongoing support"].map((item, index) => <article class="process-step"><h3>{item}</h3><p>{["We learn about your customers, goals and constraints.", "We develop a clear direction and build the agreed scope.", "We check key pages and prepare a careful handoff.", "We can continue with hosting, maintenance or content support."][index]}</p></article>)}</div></div></section>
     </>
   )}
 
