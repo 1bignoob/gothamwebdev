@@ -1,0 +1,15 @@
+---
+import { url } from "../lib/site.js";
+const { title, text, primaryLabel = "Get a Quote", primaryPath = "get-a-quote/", secondaryLabel, secondaryPath } = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-band-inner">
+    <p class="eyebrow">Gotham Web Dev</p>
+    <h2 class="section-title">{title}</h2>
+    {text && <p class="section-subtitle">{text}</p>}
+    <div class="button-row">
+      <a class="btn" href={url(primaryPath)}>{primaryLabel}</a>
+      {secondaryLabel && secondaryPath && <a class="btn-outline" href={url(secondaryPath)}>{secondaryLabel}</a>}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import { url } from "../lib/site.js";
+import { recurringPricing } from "../data/marketing.ts";
+---
+<div class="pricing-layout">
+  <div class="pricing-primary-grid">
+    <article class="pricing-card">
+      <p class="eyebrow">One-time project</p>
+      <h3>Upfront Website</h3>
+      <p class="pricing-price">Starting at <strong>$1,495</strong></p>
+      <p>Custom design and development, with ownership terms and project scope documented before work begins.</p>
+      <ul>
+        <li>Custom website design and development</li>
+        <li>Responsive mobile design</li>
+        <li>Foundational SEO and contact forms</li>
+        <li>Performance optimization and website ownership</li>
+        <li>Optional hosting and maintenance</li>
+      </ul>
+      <a class="btn-outline" href={url("get-a-quote/")}>Request a Quote</a>
+    </article>
+    <article class="pricing-card pricing-card-featured">
+      <p class="eyebrow">Ongoing partnership</p>
+      <h3>Fully Managed Website</h3>
+      <p class="pricing-price">Starting at <strong>$179</strong><span>/month</span></p>
+      <p>A managed option for businesses that prefer an ongoing relationship and defined support.</p>
+      <ul>
+        <li>Low or no upfront development cost</li>
+        <li>Custom design, development and managed hosting</li>
+        <li>Defined monthly content edits</li>
+        <li>Maintenance and performance monitoring</li>
+        <li>Ongoing technical support</li>
+        <li>12-month minimum commitment</li>
+      </ul>
+      <a class="btn" href={url("get-a-quote/")}>Get Started</a>
+    </article>
+  </div>
+  <div class="pricing-recurring">
+    <div>
+      <p class="eyebrow">Ongoing services</p>
+      <h3>Support that can grow with you.</h3>
+      <p>Monthly ranges are estimates; exact deliverables and scope are confirmed in a proposal.</p>
+    </div>
+    <div class="pricing-table" role="list">
+      {recurringPricing.map((item) => (
+        <div class="pricing-row" role="listitem">
+          <span>{item.name}</span>
+          <strong>{item.price}<small> {item.note}</small></strong>
+        </div>
+      ))}
+    </div>
+    <a class="text-link" href={url("pricing/")}>View complete pricing details <span aria-hidden="true">→</span></a>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+---
+import { url } from "../lib/site.js";
+const { title, path, description, number } = Astro.props;
+---
+<article class="service-card">
+  <p class="service-card-number" aria-hidden="true">{number}</p>
+  <h3><a href={url(path)}>{title}<span aria-hidden="true"> ↗</span></a></h3>
+  <p>{description}</p>
+</article>

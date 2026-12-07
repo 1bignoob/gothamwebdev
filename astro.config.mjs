@@ -6,5 +6,6 @@ export default defineConfig({
   site: "https://www.gothamwebdev.com",
   base,
   output: "static",
-  build: { format: "file" },
+  trailingSlash: "always",
+  build: { format: "directory" },
 });

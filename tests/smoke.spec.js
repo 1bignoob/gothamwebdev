@@ -2,9 +2,23 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const pages = ["", "about.html", "contact.html", "disclaimer.html", "faq.html", "hosting.html", "maintenance.html", "portfolio.html", "privacy-policy.html", "seo.html", "services.html", "terms-of-use.html", "web-design.html", "web-development.html", "blog/", "blog/how-to-structure-service-pages-for-local-seo.html", "blog/website-speed-wins-that-actually-matter.html", "404.html"];
 const baseURL = process.env.TEST_BASE_URL || "http://127.0.0.1:4321/";
 const reviewAppOrigin = (process.env.REVIEW_APP_ORIGIN || "").trim().replace(/\/+$/, "");
+const distDirectory = path.resolve("dist");
+
+function findHtmlRoutes(directory = distDirectory, prefix = "") {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) return findHtmlRoutes(fullPath, relativePath);
+    if (!entry.isFile() || !entry.name.endsWith(".html")) return [];
+    if (relativePath === "blog/index/index.html") return [];
+    if (entry.name === "index.html") return [prefix ? `${prefix}/` : ""];
+    return [relativePath];
+  });
+}
+
+const pages = findHtmlRoutes();
 
 test("pages, internal links and assets work", async ({ page, request }, testInfo) => {
   const errors = [];
@@ -14,6 +28,9 @@ test("pages, internal links and assets work", async ({ page, request }, testInfo
     const response = await page.goto(new URL(route, baseURL).href);
     expect(response.status(), route).toBe(200);
     await expect(page.locator("main h1"), route).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), route).toBe(false);
+    await page.locator("img").evaluateAll((images) => images.forEach((image) => { image.loading = "eager"; }));
+    await page.locator("img").evaluateAll((images) => Promise.all(images.map((image) => image.decode().catch(() => undefined))));
     const targets = await page.locator("a[href], img[src], link[rel=stylesheet], script[src]").evaluateAll((nodes) => nodes.map((node) => node.href || node.src));
     for (const target of targets) {
       const parsed = new URL(target);
@@ -24,7 +41,7 @@ test("pages, internal links and assets work", async ({ page, request }, testInfo
     }
     const brokenImages = await page.locator("img").evaluateAll((images) => images.filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.src));
     expect(brokenImages, route).toEqual([]);
-    if (["", "contact.html", "blog/"].includes(route)) {
+    if (["", "contact/", "blog/"].includes(route)) {
       const directory = path.join("playwright-artifacts", "smoke");
       fs.mkdirSync(directory, { recursive: true });
       await page.screenshot({ path: path.join(directory, `${route.replace(/[^a-z]/g, "") || "home"}-${testInfo.project.name}.png`), fullPage: true });
@@ -33,26 +50,54 @@ test("pages, internal links and assets work", async ({ page, request }, testInfo
   expect(errors).toEqual([]);
 });
 
-test("sitemap and web manifest honor the deployment base", async ({ request }) => {
+test("legacy HTML URLs retain their clean canonical destinations", async ({ page }) => {
+  const aliases = {
+    "about.html": "about/",
+    "services.html": "services/",
+    "web-design.html": "services/web-design/",
+    "hosting.html": "services/managed-hosting/",
+    "blog/website-speed-wins-that-actually-matter.html": "blog/website-speed-wins-that-actually-matter/",
+  };
+  for (const [legacy, canonical] of Object.entries(aliases)) {
+    await page.goto(new URL(legacy, baseURL).href);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.gothamwebdev.com/${canonical}`);
+  }
+});
+
+test("sitemap uses canonical domain paths and the web manifest honors the deployment base", async ({ request }) => {
   const manifest = await (await request.get(new URL("site.webmanifest", baseURL).href)).json();
   expect(manifest.start_url).toBe(new URL(baseURL).pathname);
   const sitemap = await (await request.get(new URL("sitemap.xml", baseURL).href)).text();
-  expect(sitemap).toContain(`https://www.gothamwebdev.com${new URL(baseURL).pathname}blog/`);
+  expect(sitemap).toContain("https://www.gothamwebdev.com/blog/");
+  for (const route of ["services/web-design/", "industries/contractors/", "areas-we-serve/brooklyn/", "portfolio/abco-guys/", "pricing/", "tools/website-audit/"]) {
+    expect(sitemap).toContain(`https://www.gothamwebdev.com/${route}`);
+  }
+  expect(sitemap).not.toContain("https://www.gothamwebdev.com/gothamwebdev/");
   expect(sitemap).not.toContain("404.html");
 });
 
 test("clean URLs and mobile navigation work", async ({ page, request }, testInfo) => {
-  for (const route of pages.filter((route) => route.endsWith(".html") && !route.includes("/") && route !== "404.html")) {
-    expect((await request.get(new URL(route.replace(/\.html$/, "/"), baseURL).href)).status(), route).toBe(200);
+  const cleanRoutes = ["services/", "services/web-design/", "industries/", "industries/contractors/", "areas-we-serve/", "areas-we-serve/brooklyn/", "portfolio/", "portfolio/abco-guys/", "pricing/", "about/", "faq/", "contact/", "get-a-quote/", "tools/website-audit/", "privacy-policy/", "terms-of-use/", "disclaimer/"];
+  for (const route of cleanRoutes) {
+    expect((await request.get(new URL(route, baseURL).href)).status(), route).toBe(200);
   }
   await page.goto(baseURL);
-  const toggle = page.getByRole("button", { name: "Open site menu" });
   if (testInfo.project.name === "mobile") {
-    await toggle.click();
+    await page.getByRole("button", { name: "Open site menu" }).click();
+    await page.getByRole("button", { name: "Services" }).click();
+    await expect(page.locator("#menu-services").getByRole("link", { name: "Website Design", exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#menu-services")).not.toBeVisible();
     await expect(page.locator(".site-nav.is-open").getByRole("link", { name: "Get a Quote" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator(".site-nav")).not.toBeVisible();
   } else {
+    const trigger = page.getByRole("button", { name: "Services" });
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator("#menu-services").getByRole("link", { name: "All Services" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
     await expect(page.locator("header").getByRole("link", { name: "Get a Quote" })).toBeVisible();
   }
 });

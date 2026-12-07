@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/create-legacy-aliases.cjs",
     "preview": "astro preview",
     "new-post": "node scripts/new-post.cjs",
     "publish-post": "node scripts/publish-post.cjs",

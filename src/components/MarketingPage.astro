@@ -1,0 +1,205 @@
+---
+import { url } from "../lib/site.js";
+import {
+  homepageFAQs,
+  industries,
+  portfolioProjects,
+  serviceAreas,
+  services,
+  type MarketingPage as MarketingPageData,
+} from "../data/marketing.ts";
+import CallToAction from "./CallToAction.astro";
+import ContactRequest from "./ContactRequest.astro";
+import FAQList from "./FAQList.astro";
+import PortfolioCard from "./PortfolioCard.astro";
+import PricingCards from "./PricingCards.astro";
+import ServiceCard from "./ServiceCard.astro";
+
+const { page } = Astro.props as { page: MarketingPageData };
+const linkServices = services.slice(0, 4);
+const heroImage = page.service?.image || "assets/img/home-office-with-desktop-laptop-tablet.png";
+const heroImageAlt = page.service?.imageAlt || "A desktop, laptop and tablet arranged in a home office";
+const relevantServices = page.industry?.slug === "contractors"
+  ? ["web-design", "local-seo", "google-business-profile", "landing-pages"]
+  : page.industry?.slug === "law-firms"
+    ? ["web-design", "copywriting", "website-maintenance", "local-seo"]
+    : ["web-design", "web-development", "local-seo", "website-maintenance"];
+const selectedServices = relevantServices.map((slug) => services.find((service) => service.slug === slug)).filter((service) => service !== undefined);
+const pageFAQs = page.service
+  ? [
+      { question: `What is included in ${page.service.title}?`, answer: "The exact deliverables depend on your project. We confirm the scope, responsibilities and any third-party costs in a written proposal before work begins." },
+      { question: "How is this service priced?", answer: "Pricing depends on the work required. Website projects start at the prices shown on our pricing page; recurring support is quoted with a defined monthly scope." },
+      { question: "Can you support the website after launch?", answer: "Yes. Hosting, maintenance and content support are available as separate services or through an agreed managed plan." },
+    ]
+  : page.industry
+    ? [
+        { question: `Can you tailor a website for ${page.industry.title.toLowerCase()}?`, answer: `Yes. We plan the content and customer paths around the services, questions and requirements that matter for ${page.industry.title.toLowerCase()}.` },
+        { question: "Do you guarantee rankings or leads?", answer: "No. We can improve website foundations and explain the work, but search rankings, lead volume and business outcomes depend on factors outside our control." },
+        { question: "How do we get started?", answer: "Request a quote or manual website audit. We will discuss your goals and confirm whether the project is a good fit." },
+      ]
+    : page.location
+      ? [
+          { question: `Do you have a physical office in ${page.location.title}?`, answer: "This page describes an area served and is not a claim that Gotham Web Dev maintains a physical office there." },
+          { question: "Can you work with a business serving this area?", answer: "We can discuss project fit, the customers you serve and the support you need. Availability and scope are confirmed directly." },
+          { question: "What services can you provide?", answer: "Website design, development, local SEO, hosting and maintenance are available depending on your project requirements." },
+        ]
+      : homepageFAQs;
+---
+<main class="marketing-page">
+  <section class="marketing-hero">
+    <div class="container marketing-hero-grid">
+      <div class="marketing-hero-copy">
+        <p class="eyebrow">{page.eyebrow} <span aria-hidden="true">/</span> Gotham Web Dev</p>
+        <h1>{page.heading}</h1>
+        <p class="marketing-hero-intro">{page.intro}</p>
+        <div class="button-row">
+          <a class="btn" href={url("get-a-quote/")}>Get a Quote</a>
+          <a class="btn-outline" href={url("tools/website-audit/")}>Request a Website Audit</a>
+        </div>
+      </div>
+      <div class="marketing-hero-visual">
+        <img src={url(heroImage)} alt={heroImageAlt} width="1200" height="800" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  {page.kind === "listing" && page.group === "services" && (
+    <section class="section-block">
+      <div class="container">
+        <div class="section-heading-row"><div><p class="eyebrow">Plan, build, support</p><h2 class="section-title">Services for every stage of your website.</h2></div></div>
+        <div class="service-grid">
+          {services.map((service, index) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} number={String(index + 1).padStart(2, "0")} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.kind === "listing" && page.group === "industries" && (
+    <section class="section-block">
+      <div class="container">
+        <p class="eyebrow">Industry experience</p><h2 class="section-title">Start with the needs of your customers.</h2>
+        <div class="industry-grid">
+          {industries.map((industry, index) => (
+            <a class="industry-card" href={url(`industries/${industry.slug}/`)}><span class="industry-index">0{index + 1}</span><h3>{industry.title}</h3><p>{industry.challenge}</p><span class="text-link">Explore this industry →</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.kind === "listing" && page.group === "areas-we-serve" && (
+    <section class="section-block">
+      <div class="container">
+        <div class="section-heading-row"><div><p class="eyebrow">Service area</p><h2 class="section-title">Regional reach, without the office claims.</h2></div><p>We work with businesses serving these communities remotely and locally. These pages describe service coverage; they do not represent physical office locations.</p></div>
+        <div class="area-groups">
+          {(["NYC boroughs", "New York region", "Nearby states"] as const).map((region) => (
+            <section class="area-group" aria-labelledby={`region-${region.replaceAll(" ", "-")}`}>
+              <h3 id={`region-${region.replaceAll(" ", "-")}`}>{region}</h3>
+              <div class="area-chip-grid">
+                {serviceAreas.filter((area) => area.region === region).map((area) => <a class="area-chip" href={url(`areas-we-serve/${area.slug}/`)}>{area.title}<span aria-hidden="true">↗</span></a>)}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.kind === "listing" && page.group === "portfolio" && (
+    <section class="section-block">
+      <div class="container">
+        <p class="eyebrow">Selected projects</p><h2 class="section-title">Project profiles, with the facts kept clear.</h2>
+        <p class="section-subtitle">We are preparing approved site previews and live links for these project profiles. The descriptions below do not claim unverified results.</p>
+        <div class="portfolio-grid">{portfolioProjects.map((project) => <PortfolioCard project={project} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {page.kind === "service" && page.service && (
+    <>
+      <section class="section-block">
+        <div class="container split-section">
+          <div class="split-copy"><p class="eyebrow">The challenge</p><h2 class="section-title">Make the next step easier for customers.</h2><p>{page.service.problem}</p></div>
+          <div class="image-panel"><img src={url(page.service.image || heroImage)} alt={page.service.imageAlt || heroImageAlt} width="1200" height="800" loading="lazy" /></div>
+        </div>
+      </section>
+      <section class="section-block section-tint">
+        <div class="container">
+          <p class="eyebrow">What we can work on</p><h2 class="section-title">A scope shaped around what you need.</h2>
+          <ul class="deliverable-grid">{page.service.deliverables.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="container"><p class="eyebrow">Our approach</p><h2 class="section-title">A clear process, from first conversation to launch.</h2><div class="process-grid">
+          {["Discovery & planning", "Design & development", "Testing & launch", "Ongoing support"].map((item, index) => <article class="process-step"><span>0{index + 1}</span><h3>{item}</h3><p>{["We clarify goals, audiences, content and project scope.", "We shape the experience and build it for the agreed requirements.", "We review key pages, devices, accessibility and launch details.", "Choose follow-up support that fits your site and team."][index]}</p></article>)}
+        </div></div>
+      </section>
+      <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Service questions</p><h2 class="section-title">Know what to expect.</h2></div><FAQList items={pageFAQs} /></div></section>
+      <section class="section-block section-tint"><div class="container"><p class="eyebrow">Related services</p><h2 class="section-title">A few useful next steps.</h2><div class="service-grid">{linkServices.map((service) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} />)}</div></div></section>
+    </>
+  )}
+
+  {page.kind === "industry" && page.industry && (
+    <>
+      <section class="section-block"><div class="container split-section">
+        <div class="split-copy"><p class="eyebrow">What customers need</p><h2 class="section-title">Make your expertise easy to understand.</h2><p>{page.industry.challenge}</p></div>
+        <div class="image-panel"><img src={url(page.industry.slug === "contractors" ? "assets/img/Home Renovation Crew Planning Together-3.png" : "assets/img/team-work.png")} alt={`${page.industry.title} professionals planning their work`} width="1200" height="800" loading="lazy" /></div>
+      </div></section>
+      <section class="section-block section-tint"><div class="container">
+        <p class="eyebrow">A useful website can include</p><h2 class="section-title">The details your customers look for.</h2>
+        <ul class="deliverable-grid">{page.industry.focus.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
+      </div></section>
+      <section class="section-block"><div class="container"><p class="eyebrow">Relevant services</p><h2 class="section-title">Support for your next step.</h2><div class="service-grid">{selectedServices.map((service) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} />)}</div></div></section>
+      <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Industry questions</p><h2 class="section-title">A few things business owners ask.</h2></div><FAQList items={pageFAQs} /></div></section>
+    </>
+  )}
+
+  {page.kind === "location" && page.location && (
+    <>
+      <section class="section-block"><div class="container location-callout">
+        <div><p class="eyebrow">Serving {page.location.title}</p><h2 class="section-title">Local context, useful content.</h2><p>{page.location.localContext}</p><p class="muted-copy">Gotham Web Dev does not claim to maintain a physical office in this service area. Project availability and fit are confirmed directly.</p></div>
+        <ul class="location-focus">{page.location.focus.map((item) => <li>{item}</li>)}</ul>
+      </div></section>
+      <section class="section-block section-tint"><div class="container"><p class="eyebrow">Related services</p><h2 class="section-title">Support for local businesses.</h2><div class="service-grid">{selectedServices.map((service) => <ServiceCard title={service.title} path={`services/${service.slug}/`} description={service.description} />)}</div></div></section>
+      <section class="section-block"><div class="container area-chip-grid">{serviceAreas.filter((area) => area.region === page.location?.region && area.slug !== page.location?.slug).map((area) => <a class="area-chip" href={url(`areas-we-serve/${area.slug}/`)}>{area.title}<span aria-hidden="true">↗</span></a>)}</div></section>
+      <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Service-area questions</p><h2 class="section-title">Working with businesses in {page.location.title}.</h2></div><FAQList items={pageFAQs} /></div></section>
+    </>
+  )}
+
+  {page.kind === "portfolio" && page.project && (
+    <>
+      <section class="section-block"><div class="container project-overview">
+        <div><p class="eyebrow">{page.project.category}</p><h2 class="section-title">Project overview</h2><p>{page.project.objective}</p><p class="muted-copy">This profile describes the project scope only. Approved website screenshots, live links and additional project details will be added when confirmed.</p></div>
+        <div class="project-summary"><h3>Project focus</h3>{page.project.scope.length ? <ul>{page.project.scope.map((item) => <li>{item}</li>)}</ul> : <p>Services delivered, technical approach and approved project details will be added after confirmation.</p>}</div>
+      </div></section>
+      <section class="section-block section-tint"><div class="container"><h2 class="section-title">Related work</h2><div class="portfolio-grid">{portfolioProjects.filter((project) => project.slug !== page.project?.slug).map((project) => <PortfolioCard project={project} />)}</div></div></section>
+    </>
+  )}
+
+  {page.kind === "pricing" && (
+    <>
+      <section class="section-block"><div class="container"><PricingCards /><p class="pricing-disclaimer">Prices shown are starting prices or estimates. Final price depends on project scope, content, integrations and the written agreement. Managed website plans have a 12-month minimum commitment.</p></div></section>
+      <section class="section-block section-tint"><div class="container faq-layout"><div><p class="eyebrow">Pricing questions</p><h2 class="section-title">Clear terms before you commit.</h2></div><FAQList items={homepageFAQs} /></div></section>
+    </>
+  )}
+
+  {page.kind === "about" && (
+    <>
+      <section class="section-block"><div class="container split-section">
+        <div class="split-copy"><p class="eyebrow">How we work</p><h2 class="section-title">Clear communication. Useful technology.</h2><p>We focus on custom development instead of one-size-fits-all templates, straightforward collaboration and maintainable solutions that fit the needs of small and midsize businesses.</p><p>Our work is designed to be fast, responsive and search-friendly. We explain scope, ownership and ongoing support before a project begins.</p></div>
+        <div class="image-panel"><img src={url("assets/img/home-office-with-desktop-laptop-tablet.png")} alt="Desktop, laptop and tablet in a home office" width="1200" height="800" loading="lazy" /></div>
+      </div></section>
+      <section class="section-block section-tint"><div class="container"><p class="eyebrow">From first call to ongoing care</p><h2 class="section-title">A process that keeps you in the loop.</h2><div class="process-grid">{["Discovery & planning", "Design & development", "Testing & launch", "Ongoing support"].map((item, index) => <article class="process-step"><span>0{index + 1}</span><h3>{item}</h3><p>{["We learn about your customers, goals and constraints.", "We develop a clear direction and build the agreed scope.", "We check key pages and prepare a careful handoff.", "We can continue with hosting, maintenance or content support."][index]}</p></article>)}</div></div></section>
+    </>
+  )}
+
+  {page.kind === "faq" && <section class="section-block"><div class="container faq-layout"><div><p class="eyebrow">Before we begin</p><h2 class="section-title">Good questions deserve clear answers.</h2><p class="section-subtitle">If your question is not covered here, get in touch and we will explain the options for your project.</p></div><FAQList items={homepageFAQs} /></div></section>}
+
+  {(page.kind === "contact" || page.kind === "quote") && (
+    <section class="section-block"><div class="container contact-layout"><div><p class="eyebrow">Start a conversation</p><h2 class="section-title">Tell us a little about your project.</h2><p>Share the details that matter to you. There is no obligation to proceed after the initial conversation.</p><p><a class="text-link" href="mailto:info@gothamwebdev.com">info@gothamwebdev.com</a></p><p><a class="text-link" href="tel:+16464812346">(646) 481-2346</a></p></div><ContactRequest /></div></section>
+  )}
+
+  {page.kind === "audit" && <section class="section-block"><div class="container contact-layout"><div><p class="eyebrow">Human review, not an automated score</p><h2 class="section-title">Request a practical website review.</h2><ul class="audit-categories"><li>Performance and page experience</li><li>SEO and content structure</li><li>Mobile usability and accessibility</li><li>Security and maintenance considerations</li><li>Local search visibility basics</li></ul></div><ContactRequest mode="audit" /></div></section>}
+
+  <CallToAction title="Ready to grow your business online?" text="Let's find the right next step for your website and your customers." primaryLabel="Get a Free Website Audit" primaryPath="tools/website-audit/" secondaryLabel="Request a Quote" secondaryPath="get-a-quote/" />
+</main>

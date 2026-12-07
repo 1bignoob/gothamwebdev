@@ -1,0 +1,11 @@
+---
+import MarketingRoute from "../../../components/MarketingRoute.astro";
+import { services } from "../../../data/marketing.ts";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { path: `services/${service.slug}/` } }));
+}
+
+const { path } = Astro.props;
+---
+<MarketingRoute path={path} />

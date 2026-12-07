@@ -1,6 +1,17 @@
 ---
-import { url } from "../lib/site.js";
 import PageHero from "../components/PageHero.astro";
 ---
 <main>
-  <PageHero title="Disclaimer" subtitle="This website content is provided for general information and should not be considered legal, financial, or professional advice." /></main>
+  <PageHero title="Disclaimer" subtitle="Important context for service descriptions, pricing and information on this website." />
+  <section><div class="container legal-content">
+    <p class="legal-updated">Last updated: December 7, 2026</p>
+    <h2>General information</h2>
+    <p>Content on this website is provided for general informational purposes. It is not legal, financial, security or other professional advice for your specific circumstances.</p>
+    <h2>Services, pricing and results</h2>
+    <p>Starting prices and monthly ranges are estimates, not fixed quotes. Deliverables, fees, timelines and ownership terms depend on the written agreement for each project. Search visibility, traffic, leads, rankings and business results depend on factors outside a website provider's control; no specific outcome is promised.</p>
+    <h2>External information</h2>
+    <p>References or links to third-party services do not constitute an endorsement or guarantee. Third-party products, platforms and policies can change independently.</p>
+    <h2>Contact</h2>
+    <p>For questions about information on this site, email <a href="mailto:info@gothamwebdev.com">info@gothamwebdev.com</a>.</p>
+  </div></section>
+</main>

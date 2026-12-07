@@ -1,8 +1,25 @@
 ---
 import Navbar from "../components/Navbar.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { url } from "../lib/site.js";
 const { title, description, canonical, robots = "index, follow", keywords, ogTitle, ogType, ogDescription, ogUrl, ogImage, ogImageAlt, twitterCard, twitterTitle, twitterDescription, twitterImage, structuredData, pageCss, pageJs, pageKey, pageGroup, breadcrumbs = [] } = Astro.props;
 const crumbs: Array<{ label: string | number; href?: string }> = breadcrumbs;
+const pageStyles = Array.isArray(pageCss) ? pageCss : pageCss ? [pageCss] : [];
+const defaultImage = "https://www.gothamwebdev.com/assets/img/hero-skyline-1536.webp";
+const breadcrumbStructuredData = crumbs.length > 1 ? JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: crumbs.map((crumb, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: String(crumb.label),
+    ...(crumb.label === "Home"
+      ? { item: "https://www.gothamwebdev.com/" }
+      : crumb.href !== undefined
+        ? { item: new URL(crumb.href.replace(/^\/+/, ""), "https://www.gothamwebdev.com/").href }
+        : { item: canonical }),
+  })),
+}) : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -24,42 +41,36 @@ const crumbs: Array<{ label: string | number; href?: string }> = breadcrumbs;
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#090d14" />
     {keywords && <meta name="keywords" content={keywords} />}
-    {ogTitle && <meta property="og:site_name" content="Gotham Web Dev" />}
-    {ogType && <meta property="og:type" content={ogType} />}
-    {ogTitle && <meta property="og:title" content={ogTitle} />}
-    {ogDescription && <meta property="og:description" content={ogDescription} />}
-    {ogUrl && <meta property="og:url" content={ogUrl} />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:site_name" content="Gotham Web Dev" />
+    <meta property="og:type" content={ogType || "website"} />
+    <meta property="og:title" content={ogTitle || title} />
+    <meta property="og:description" content={ogDescription || description} />
+    <meta property="og:url" content={ogUrl || canonical} />
+    <meta property="og:image" content={ogImage || defaultImage} />
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
-    {twitterCard && <meta name="twitter:card" content={twitterCard} />}
-    {twitterTitle && <meta name="twitter:title" content={twitterTitle} />}
-    {twitterDescription && <meta name="twitter:description" content={twitterDescription} />}
-    {twitterImage && <meta name="twitter:image" content={twitterImage} />}
+    <meta name="twitter:card" content={twitterCard || "summary_large_image"} />
+    <meta name="twitter:title" content={twitterTitle || ogTitle || title} />
+    <meta name="twitter:description" content={twitterDescription || ogDescription || description} />
+    <meta name="twitter:image" content={twitterImage || ogImage || defaultImage} />
     {structuredData && <script type="application/ld+json" set:html={structuredData} />}
+    {breadcrumbStructuredData && <script type="application/ld+json" set:html={breadcrumbStructuredData} />}
     <link rel="stylesheet" href={url("assets/css/main.css")} />
-    {pageCss && <link rel="stylesheet" href={url(pageCss)} />}
+    {pageStyles.map((stylesheet) => <link rel="stylesheet" href={url(stylesheet)} />)}
     <script is:inline src={url("assets/js/main.js")} defer></script>
     {pageJs && <script is:inline src={url(pageJs)} defer></script>}
   </head>
   <body>
     <Navbar pageKey={pageKey} pageGroup={pageGroup} />
-    <div class="breadcrumb-bar">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
-          {crumbs.map((crumb) => <li>{crumb.href ? <a href={url(crumb.href)} title={String(crumb.label)}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>)}
-        </ol></nav>
+    {crumbs.length > 1 && (
+      <div class="breadcrumb-bar">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+            {crumbs.map((crumb) => <li>{crumb.href ? <a href={url(crumb.href)} title={String(crumb.label)}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>)}
+          </ol></nav>
+        </div>
       </div>
-    </div>
+    )}
     <slot />
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">Gotham Web Dev. &copy; <span data-year>2026</span>. All rights reserved.</p>
-        <nav class="footer-links" aria-label="Legal and utility links">
-          <a href={url("privacy-policy.html")} title="Read Privacy Policy">Privacy Policy</a>
-          <a href={url("terms-of-use.html")} title="Read Terms of Use">Terms of Use</a>
-          <a href={url("disclaimer.html")} title="Read Disclaimer">Disclaimer</a>
-        </nav>
-      </div>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

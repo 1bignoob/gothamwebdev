@@ -45,7 +45,20 @@ if (!reducedMotionMq.matches) {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
-const desktopMq = window.matchMedia("(min-width: 801px)");
+const desktopMq = window.matchMedia("(min-width: 1181px)");
+const navDropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+
+const setDropdownState = (dropdown, open) => {
+  const trigger = dropdown.querySelector("[data-nav-trigger]");
+  dropdown.classList.toggle("is-open", open);
+  trigger?.setAttribute("aria-expanded", open ? "true" : "false");
+};
+
+const closeDropdowns = (except) => {
+  navDropdowns.forEach((dropdown) => {
+    if (dropdown !== except) setDropdownState(dropdown, false);
+  });
+};
 
 const setMenuState = (open) => {
   if (!menuToggle || !siteNav) {
@@ -61,6 +74,7 @@ const setMenuState = (open) => {
 
 const closeMenu = () => {
   setMenuState(false);
+  closeDropdowns();
 };
 
 const openMenu = () => {
@@ -75,6 +89,9 @@ const toggleMenu = () => {
 };
 
 document.addEventListener("click", (event) => {
+  const dropdown = event.target.closest(".nav-dropdown");
+  if (!dropdown) closeDropdowns();
+
   if (menuToggle && siteNav) {
     if (event.target === menuToggle || menuToggle.contains(event.target)) {
       return;
@@ -108,6 +125,57 @@ if (siteNav) {
   });
 }
 
+navDropdowns.forEach((dropdown) => {
+  const trigger = dropdown.querySelector("[data-nav-trigger]");
+  const menu = dropdown.querySelector(".dropdown-menu");
+  if (!(trigger instanceof HTMLButtonElement) || !menu) return;
+
+  dropdown.addEventListener("pointerenter", (event) => {
+    if (!desktopMq.matches || event.pointerType !== "mouse") return;
+    closeDropdowns(dropdown);
+    setDropdownState(dropdown, true);
+  });
+
+  dropdown.addEventListener("pointerleave", () => {
+    if (desktopMq.matches && !dropdown.contains(document.activeElement)) setDropdownState(dropdown, false);
+  });
+
+  trigger.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const open = !dropdown.classList.contains("is-open");
+    closeDropdowns(dropdown);
+    setDropdownState(dropdown, open);
+  });
+
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    closeDropdowns(dropdown);
+    setDropdownState(dropdown, true);
+    const links = menu.querySelectorAll("a");
+    links[event.key === "ArrowDown" ? 0 : links.length - 1]?.focus();
+  });
+
+  menu.addEventListener("keydown", (event) => {
+    const links = Array.from(menu.querySelectorAll("a"));
+    const currentIndex = links.indexOf(document.activeElement);
+    let nextIndex;
+    if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % links.length;
+    if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + links.length) % links.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = links.length - 1;
+    if (nextIndex !== undefined) {
+      event.preventDefault();
+      links[nextIndex]?.focus();
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setDropdownState(dropdown, false);
+      trigger.focus();
+    }
+  });
+});
+
 const resetMenuForDesktop = () => {
   if (desktopMq.matches) {
     closeMenu();
@@ -122,6 +190,13 @@ if (desktopMq.addEventListener) {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    const openDropdown = navDropdowns.find((dropdown) => dropdown.classList.contains("is-open"));
+    if (openDropdown) {
+      const trigger = openDropdown.querySelector("[data-nav-trigger]");
+      setDropdownState(openDropdown, false);
+      trigger?.focus();
+      return;
+    }
     closeMenu();
   }
 });

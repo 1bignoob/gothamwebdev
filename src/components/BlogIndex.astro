@@ -16,7 +16,7 @@ const metadata = {
     <section class="page-hero"><div class="container"><h1>Blog</h1><p>Guides and updates focused on growth, performance, and digital strategy.</p></div></section>
     <section><div class="container cards-grid">
       {posts.length ? posts.map((post) => <article class="card">
-        <h2><a href={url(`blog/${post.id}.html`)} title={post.data.title}>{post.data.title}</a></h2>
+        <h2><a href={url(`blog/${post.id}/`)} title={post.data.title}>{post.data.title}</a></h2>
         <p>{post.data.description}</p>
         <p class="section-subtitle">Published {formatDate(post.data.date)}</p>
       </article>) : <article class="card"><h2>New Articles Coming Soon</h2><p>Daily posts are being prepared and will appear here shortly.</p></article>}

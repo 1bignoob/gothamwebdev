@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import MarketingPage from "./MarketingPage.astro";
+import { marketingPages } from "../data/marketing.ts";
+
+const { path } = Astro.props as { path: string };
+const normalizedPath = `/${path.replace(/^\/+|\/+$/g, "")}/`;
+const page = marketingPages.find((item) => item.path === normalizedPath);
+const legalComponents = import.meta.glob<{ default: typeof import("../content-pages/privacy-policy.astro").default }>("../content-pages/*.astro", { eager: true });
+
+if (!page) {
+  throw new Error(`No marketing page is configured for ${normalizedPath}`);
+}
+const LegalPage = page.kind === "legal" ? legalComponents[`../content-pages/${page.pageKey}.astro`]?.default : undefined;
+if (page.kind === "legal" && !LegalPage) {
+  throw new Error(`No legal content is configured for ${page.pageKey}`);
+}
+
+const groupLabel = page.group === "services" ? "Services"
+  : page.group === "industries" ? "Industries"
+    : page.group === "areas-we-serve" ? "Areas We Serve"
+      : page.group === "portfolio" ? "Portfolio"
+        : undefined;
+const label = page.service?.title || page.industry?.title || page.location?.title || page.project?.title || page.heading;
+const breadcrumbs = [
+  { label: "Home", href: "" },
+  ...(groupLabel && page.kind !== "listing" ? [{ label: groupLabel, href: `${page.group}/` }] : []),
+  ...(page.kind === "service" ? [{ label: "Services", href: "services/" }] : []),
+  ...(page.kind === "industry" ? [{ label: "Industries", href: "industries/" }] : []),
+  ...(page.kind === "location" ? [{ label: "Areas We Serve", href: "areas-we-serve/" }] : []),
+  ...(page.kind === "portfolio" && page.project ? [{ label: "Portfolio", href: "portfolio/" }] : []),
+  { label },
+];
+const metadata = {
+  title: page.title,
+  description: page.description,
+  canonical: `https://www.gothamwebdev.com${page.path}`,
+  pageKey: page.pageKey,
+  pageGroup: page.pageGroup,
+  pageCss: "assets/css/pages/marketing.css",
+  breadcrumbs,
+};
+---
+<Base {...metadata}>{LegalPage ? <LegalPage /> : <MarketingPage page={page} />}</Base>

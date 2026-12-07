@@ -1,0 +1,35 @@
+---
+import business from "../data/business.json";
+const { mode = "quote" } = Astro.props;
+const isAudit = mode === "audit";
+const subject = encodeURIComponent(isAudit ? "Manual website audit request" : "Website project inquiry");
+---
+<div class="contact-request">
+  <p class="contact-request-note">
+    This website does not send form data to a server. Submitting below opens your email app so you can review and send the request directly.
+  </p>
+  <form action={`mailto:${business.contact.email}?subject=${subject}`} method="post" enctype="text/plain">
+    <div class="form-grid">
+      <p><label for={`${mode}-name`}>Name</label><input id={`${mode}-name`} name="Name" autocomplete="name" required /></p>
+      <p><label for={`${mode}-business`}>Business name</label><input id={`${mode}-business`} name="Business name" autocomplete="organization" /></p>
+      <p><label for={`${mode}-email`}>Email</label><input id={`${mode}-email`} name="Email" type="email" autocomplete="email" required /></p>
+      <p><label for={`${mode}-phone`}>Phone</label><input id={`${mode}-phone`} name="Phone" type="tel" autocomplete="tel" /></p>
+      {isAudit ? (
+        <p class="form-field-wide"><label for="audit-website">Website URL</label><input id="audit-website" name="Website URL" type="url" placeholder="https://" required /></p>
+      ) : (
+        <>
+          <p><label for="quote-website">Existing website</label><input id="quote-website" name="Existing website" type="url" placeholder="https://" /></p>
+          <p><label for="quote-service">Services you are interested in</label><input id="quote-service" name="Services requested" /></p>
+          <p><label for="quote-budget">Approximate budget</label>
+            <select id="quote-budget" name="Budget range">
+              <option value="">Select a range (optional)</option>
+              <option>Under $1,500</option><option>$1,500–$3,000</option><option>$3,000–$7,500</option><option>$7,500+</option><option>Not sure yet</option>
+            </select>
+          </p>
+        </>
+      )}
+      <p class="form-field-wide"><label for={`${mode}-details`}>{isAudit ? "What would you like reviewed?" : "Project description"}</label><textarea id={`${mode}-details`} name={isAudit ? "Audit priorities" : "Project description"} rows="5" required></textarea></p>
+    </div>
+    <button class="btn" type="submit">{isAudit ? "Open Email to Request Audit" : "Open Email to Request a Quote"}</button>
+  </form>
+</div>

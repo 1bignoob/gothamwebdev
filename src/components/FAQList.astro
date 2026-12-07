@@ -1,0 +1,12 @@
+---
+const { items, title } = Astro.props;
+---
+<div class="faq-list">
+  {title && <h2 class="section-title">{title}</h2>}
+  {items.map((item) => (
+    <details class="faq-item">
+      <summary>{item.question}</summary>
+      <p>{item.answer}</p>
+    </details>
+  ))}
+</div>
