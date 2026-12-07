@@ -533,8 +533,13 @@
     gap: 2.2rem;
   }
 
-  .performance-visual > img {
-    aspect-ratio: 1.2;
+  .hero-image-frame img,
+  .performance-visual > img,
+  .areas-copy > img {
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 
   .principle-grid {

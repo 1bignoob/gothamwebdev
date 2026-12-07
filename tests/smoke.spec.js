@@ -64,6 +64,52 @@ test("legacy HTML URLs retain their clean canonical destinations", async ({ page
   }
 });
 
+test("content images retain their full proportions on mobile", async ({ page }, testInfo) => {
+  const viewports = testInfo.project.name === "mobile"
+    ? [{ width: 320, height: 844 }, { width: 390, height: 844 }, { width: 700, height: 1024 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }]
+    : [testInfo.project.use.viewport];
+  const selector = ".hero-image-frame img, .performance-visual > img, .areas-copy > img, .marketing-hero-visual img, .image-panel img, .portfolio-card > img";
+
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    for (const route of ["", "services/web-design/", "industries/contractors/", "portfolio/", "portfolio/abco-guys/"]) {
+      await page.goto(new URL(route, baseURL).href);
+      const images = page.locator(selector);
+      expect(await images.count(), route).toBeGreaterThan(0);
+      await images.evaluateAll((elements) => elements.forEach((image) => { image.loading = "eager"; }));
+      const sizes = await images.evaluateAll(async (elements) => {
+        await Promise.all(elements.map((image) => image.decode()));
+        return elements.map((image) => {
+          const style = getComputedStyle(image);
+          return {
+            src: image.src,
+            width: image.clientWidth,
+            height: image.clientHeight,
+            naturalWidth: image.naturalWidth,
+            naturalHeight: image.naturalHeight,
+            objectFit: style.objectFit,
+          };
+        });
+      });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(viewport.width);
+      for (const image of sizes) {
+        const context = `${route} ${viewport.width}px ${image.src}`;
+        if (viewport.width <= 700) {
+          expect(image.objectFit, context).toBe("contain");
+          expect(Math.abs(image.height - image.width * image.naturalHeight / image.naturalWidth), context).toBeLessThan(2);
+        } else {
+          expect(image.objectFit, context).toBe("cover");
+        }
+      }
+      if (route === "") {
+        const directory = path.join("playwright-artifacts", "smoke");
+        fs.mkdirSync(directory, { recursive: true });
+        await page.screenshot({ path: path.join(directory, `home-image-sizing-${viewport.width}x${viewport.height}.png`), fullPage: true });
+      }
+    }
+  }
+});
+
 test("sitemap uses canonical domain paths and the web manifest honors the deployment base", async ({ request }) => {
   const manifest = await (await request.get(new URL("site.webmanifest", baseURL).href)).json();
   expect(manifest.start_url).toBe(new URL(baseURL).pathname);

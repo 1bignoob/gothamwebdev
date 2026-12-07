@@ -731,6 +731,17 @@
   }
 }
 
+@media (max-width: 700px) {
+  .marketing-hero-visual img,
+  .image-panel img,
+  .portfolio-card > img {
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
 @media (max-width: 680px) {
   .marketing-hero-grid,
   .split-section,
