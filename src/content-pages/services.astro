@@ -1,0 +1,8 @@
+---
+import { url } from "../lib/site.js";
+import PageHero from "../components/PageHero.astro";
+---
+<main>
+  <PageHero title="Services" subtitle="Solutions designed to improve visibility, trust, and revenue." />
+  <section><div class="container cards-grid"><article class="card"><h2><a href={url("web-design.html")} title="Web Design Services">Web Design</a></h2><p>Conversion-focused layouts and user experience tailored to your audience.</p></article><article class="card"><h2><a href={url("web-development.html")} title="Web Development Services">Web Development</a></h2><p>Fast, modern websites built for conversion and long-term maintainability.</p></article><article class="card"><h2><a href={url("seo.html")} title="SEO Services">SEO</a></h2><p>Technical and local SEO campaigns that increase qualified traffic.</p></article><article class="card"><h2><a href={url("hosting.html")} title="Managed Hosting Services">Managed Hosting</a></h2><p>Secure hosting with updates, backups, and uptime monitoring.</p></article><article class="card"><h2><a href={url("maintenance.html")} title="Website Maintenance Services">Maintenance</a></h2><p>Ongoing updates, security checks, backups, and performance optimization.</p></article></div></section>
+</main>

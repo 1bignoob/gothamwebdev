@@ -1,27 +1,24 @@
 {
-  "name": "gothamwebdev",
+  "name": "gothamwebdev-astro",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "test:e2e": "playwright test --headed",
-    "test:smoke:refresh": "rm -f playwright-artifacts/smoke/*.png && playwright test tests/smoke.spec.js --headed",
-    "dev": "eleventy --serve --port=8081",
-    "dev:gh-pages": "SITE_BASE=/gothamwebdev/ eleventy --serve --port=8081",
-    "build": "eleventy",
-    "build:root": "SITE_BASE=/ eleventy",
-    "build:gh-pages": "SITE_BASE=/gothamwebdev/ eleventy",
-    "clean": "rm -rf _site",
-    "new-post": "node scripts/new-post.js",
-    "publish-post": "node scripts/publish-post.js"
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new-post": "node scripts/new-post.cjs",
+    "publish-post": "node scripts/publish-post.cjs",
+    "test:smoke": "playwright test --headed"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.5",
-    "@playwright/test": "^1.58.2"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
   }
 }

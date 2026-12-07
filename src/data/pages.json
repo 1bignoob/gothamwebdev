@@ -1,0 +1,308 @@
+{
+  "404": {
+    "layout": "base.njk",
+    "title": "Page Not Found | Gotham Web Dev",
+    "description": "The page you requested could not be found. Return to Gotham Web Dev to explore web development, SEO, hosting, and AI services.",
+    "canonical": "https://www.gothamwebdev.com/404.html",
+    "robots": "noindex, follow",
+    "pageKey": 404,
+    "navRoot": "",
+    "permalink": "/404.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": 404
+      }
+    ]
+  },
+  "about": {
+    "layout": "base.njk",
+    "title": "About Gotham Web Dev | NYC Web Design and SEO Team",
+    "description": "Learn about Gotham Web Dev, our approach to web design, SEO, hosting, and practical growth systems for New York City businesses.",
+    "canonical": "https://www.gothamwebdev.com/about.html",
+    "pageKey": "about",
+    "navRoot": "",
+    "permalink": "/about.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "About"
+      }
+    ]
+  },
+  "contact": {
+    "layout": "base.njk",
+    "title": "Contact Gotham Web Dev | Request a Free Consultation",
+    "description": "Contact Gotham Web Dev for a free consultation on web design, SEO, hosting, or AI workflow implementation for your business.",
+    "canonical": "https://www.gothamwebdev.com/contact.html",
+    "pageKey": "contact",
+    "navRoot": "",
+    "permalink": "/contact.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Contact"
+      }
+    ]
+  },
+  "disclaimer": {
+    "layout": "base.njk",
+    "title": "Disclaimer | Gotham Web Dev",
+    "description": "Read the Gotham Web Dev website disclaimer regarding informational use, no guarantees, and limitation of liability terms.",
+    "canonical": "https://www.gothamwebdev.com/disclaimer.html",
+    "pageKey": "disclaimer",
+    "navRoot": "",
+    "permalink": "/disclaimer.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Disclaimer"
+      }
+    ]
+  },
+  "faq": {
+    "layout": "base.njk",
+    "title": "FAQ | Gotham Web Dev Questions and Answers",
+    "description": "Find answers to common questions about web design, SEO, hosting support, timelines, and engagement models at Gotham Web Dev.",
+    "canonical": "https://www.gothamwebdev.com/faq.html",
+    "pageKey": "faq",
+    "navRoot": "",
+    "permalink": "/faq.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "FAQ"
+      }
+    ]
+  },
+  "hosting": {
+    "layout": "base.njk",
+    "title": "Managed Hosting | Gotham Web Dev NYC",
+    "description": "Managed hosting with updates, backups, uptime monitoring, and performance tuning for business websites that need reliability.",
+    "canonical": "https://www.gothamwebdev.com/hosting.html",
+    "pageKey": "hosting",
+    "pageGroup": "services",
+    "navRoot": "",
+    "permalink": "/hosting.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Services",
+        "href": "services.html"
+      },
+      {
+        "label": "Managed Hosting"
+      }
+    ]
+  },
+  "index": {
+    "layout": "base.njk",
+    "title": "NYC Web Design and SEO Services | Gotham Web Dev",
+    "description": "Gotham Web Dev builds high-converting websites, local SEO campaigns, and managed hosting for NYC law firms and growth-focused local businesses.",
+    "keywords": "nyc web design, law firm websites, local seo, managed hosting",
+    "canonical": "https://www.gothamwebdev.com/",
+    "ogTitle": "Gotham Web Dev | Web Design, SEO, and Hosting",
+    "ogType": "website",
+    "ogDescription": "Custom websites, SEO strategy, and managed hosting for law firms and local businesses in NYC.",
+    "ogUrl": "https://www.gothamwebdev.com/",
+    "ogImage": "https://www.gothamwebdev.com/assets/img/hero-skyline-1536.webp",
+    "ogImageAlt": "New York City skyline representing Gotham Web Dev services",
+    "twitterCard": "summary_large_image",
+    "twitterTitle": "Gotham Web Dev | Web Design, SEO, and Hosting",
+    "twitterDescription": "Websites, SEO, and managed hosting for NYC law firms and local businesses.",
+    "twitterImage": "https://www.gothamwebdev.com/assets/img/hero-skyline-1536.webp",
+    "structuredData": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"name\": \"Gotham Web Dev\",\n  \"url\": \"https://www.gothamwebdev.com/\",\n  \"areaServed\": \"New York City\",\n  \"description\": \"Web design, SEO, hosting, and AI automation services for law firms and local businesses.\"\n}\n",
+    "pageKey": "home",
+    "navRoot": "",
+    "pageCss": "assets/css/pages/home.css",
+    "permalink": "/index.html",
+    "breadcrumbs": [
+      {
+        "label": "Home"
+      }
+    ]
+  },
+  "maintenance": {
+    "layout": "base.njk",
+    "title": "Website Maintenance Services | Gotham Web Dev NYC",
+    "description": "Website maintenance services covering updates, uptime monitoring, backups, and ongoing performance support for business websites.",
+    "canonical": "https://www.gothamwebdev.com/maintenance.html",
+    "pageKey": "maintenance",
+    "pageGroup": "services",
+    "navRoot": "",
+    "permalink": "/maintenance.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Services",
+        "href": "services.html"
+      },
+      {
+        "label": "Website Maintenance"
+      }
+    ]
+  },
+  "portfolio": {
+    "layout": "base.njk",
+    "title": "Portfolio | Gotham Web Dev Projects and Case Studies",
+    "description": "Review selected Gotham Web Dev projects and case studies across law firm, local business, and service-based industries.",
+    "canonical": "https://www.gothamwebdev.com/portfolio.html",
+    "pageKey": "portfolio",
+    "navRoot": "",
+    "permalink": "/portfolio.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Portfolio"
+      }
+    ]
+  },
+  "privacy-policy": {
+    "layout": "base.njk",
+    "title": "Privacy Policy | Gotham Web Dev",
+    "description": "Read the Gotham Web Dev privacy policy describing what data we collect, how we use it, and your rights regarding personal information.",
+    "canonical": "https://www.gothamwebdev.com/privacy-policy.html",
+    "pageKey": "privacy-policy",
+    "navRoot": "",
+    "permalink": "/privacy-policy.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Privacy Policy"
+      }
+    ]
+  },
+  "seo": {
+    "layout": "base.njk",
+    "title": "SEO Services | Gotham Web Dev NYC",
+    "description": "SEO services for NYC law firms and local businesses, including technical SEO, on-page optimization, and local visibility campaigns.",
+    "canonical": "https://www.gothamwebdev.com/seo.html",
+    "pageKey": "seo",
+    "pageGroup": "services",
+    "navRoot": "",
+    "permalink": "/seo.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Services",
+        "href": "services.html"
+      },
+      {
+        "label": "SEO and Lead Generation"
+      }
+    ]
+  },
+  "services": {
+    "layout": "base.njk",
+    "title": "Services | Web Development, SEO, Hosting, AI Tools",
+    "description": "Explore Gotham Web Dev services including web development, local SEO, managed hosting, and AI-powered operational tools.",
+    "canonical": "https://www.gothamwebdev.com/services.html",
+    "pageKey": "services",
+    "pageGroup": "services",
+    "navRoot": "",
+    "permalink": "/services.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Services"
+      }
+    ]
+  },
+  "terms-of-use": {
+    "layout": "base.njk",
+    "title": "Terms of Use | Gotham Web Dev",
+    "description": "Review Gotham Web Dev terms of use covering acceptable use, service conditions, liability limits, and related legal terms for this website.",
+    "canonical": "https://www.gothamwebdev.com/terms-of-use.html",
+    "pageKey": "terms-of-use",
+    "navRoot": "",
+    "permalink": "/terms-of-use.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Terms of Use"
+      }
+    ]
+  },
+  "web-design": {
+    "layout": "base.njk",
+    "title": "Web Design Services | Gotham Web Dev NYC",
+    "description": "Website design services for law firms and local businesses in NYC, focused on trust, clarity, and conversion-driven user experience.",
+    "canonical": "https://www.gothamwebdev.com/web-design.html",
+    "pageKey": "web-design",
+    "pageGroup": "services",
+    "navRoot": "",
+    "permalink": "/web-design.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Services",
+        "href": "services.html"
+      },
+      {
+        "label": "Web Design"
+      }
+    ]
+  },
+  "web-development": {
+    "layout": "base.njk",
+    "title": "Web Development Services | Gotham Web Dev NYC",
+    "description": "Custom website development for law firms and local businesses in NYC, built for speed, conversion, and long-term maintainability.",
+    "canonical": "https://www.gothamwebdev.com/web-development.html",
+    "pageKey": "web-development",
+    "pageGroup": "services",
+    "navRoot": "",
+    "permalink": "/web-development.html",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Services",
+        "href": "services.html"
+      },
+      {
+        "label": "Web Development"
+      }
+    ]
+  }
+}

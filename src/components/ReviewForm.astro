@@ -1,0 +1,31 @@
+---
+interface Props {
+  origin: string;
+}
+
+const { origin } = Astro.props;
+---
+<div class="review-panel card">
+  <form class="review-form" data-review-form data-review-app-origin={origin} data-submit-label="Request Review" novalidate>
+    <p class="review-panel-kicker">Review intake</p>
+    <h3>Get a fast first-pass review</h3>
+    <p class="review-panel-copy">Enter the site you want reviewed and where the report should go.</p>
+    <div class="review-field-group">
+      <label for="review-website">Website URL</label>
+      <input id="review-website" name="websiteUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" required />
+      <p class="review-field-error" data-error-for="websiteUrl" hidden></p>
+    </div>
+    <div class="review-field-group">
+      <label for="review-email">Email address</label>
+      <input id="review-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required />
+      <p class="review-field-error" data-error-for="email" hidden></p>
+    </div>
+    <div class="review-field-group">
+      <label for="review-notes">Notes <span>optional</span></label>
+      <textarea id="review-notes" name="notes" rows="5" placeholder="What do you want reviewed first: messaging, SEO, conversion flow, mobile UX..."></textarea>
+      <p class="review-field-error" data-error-for="notes" hidden></p>
+    </div>
+    <p class="review-form-status" data-review-status aria-live="polite"></p>
+    <button class="btn review-submit" type="submit" data-review-submit>Request Review</button>
+  </form>
+</div>

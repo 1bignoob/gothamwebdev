@@ -1,0 +1,39 @@
+---
+import { url } from "../lib/site.js";
+const { pageKey, pageGroup } = Astro.props;
+const services = [
+  ["web-design", "Web Design", "Custom website design services"],
+  ["web-development", "Web Development", "Custom website development services"],
+  ["seo", "SEO and Lead Generation", "SEO and lead generation services"],
+  ["hosting", "Managed Hosting", "Managed website hosting services"],
+  ["maintenance", "Website Maintenance", "Website maintenance services"],
+];
+---
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href={url("index.html")} title="Gotham Web Dev Home">
+      <img class="brand-mark" src={url("assets/img/gotham-mark-round.svg")} width="34" height="34" alt="" aria-hidden="true" />
+      <span class="brand-text">GOTHAM <span>WEB DEV</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open site menu" aria-controls="primary-nav" aria-expanded="false">
+      <span class="menu-toggle-line" aria-hidden="true"></span>
+      <span class="menu-toggle-line" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href={url("index.html")} title="Home" aria-current={pageKey === "home" ? "page" : undefined}>Home</a></li>
+        <li><a href={url("about.html")} title="About Gotham Web Dev" aria-current={pageKey === "about" ? "page" : undefined}>About</a></li>
+        <li class:list={["nav-dropdown", { "is-current": pageGroup === "services" }]}>
+          <a class="nav-link" href={url("services.html")} title="View all services" aria-current={pageGroup === "services" ? "page" : undefined}>Services</a>
+          <ul class="dropdown-menu" aria-label="Services submenu">
+            {services.map(([slug, label, title]) => <li><a href={url(`${slug}.html`)} title={title} aria-current={pageKey === slug ? "page" : undefined}>{label}</a></li>)}
+          </ul>
+        </li>
+        <li><a href={url("portfolio.html")} title="View project portfolio" aria-current={pageKey === "portfolio" ? "page" : undefined}>Portfolio</a></li>
+        <li><a href={url("faq.html")} title="Frequently asked questions" aria-current={pageKey === "faq" ? "page" : undefined}>FAQ</a></li>
+        <li><a href={url("blog/")} title="Read Gotham Web Dev blog" aria-current={pageKey === "blog" ? "page" : undefined}>Blog</a></li>
+        <li class="nav-quote-item"><a class="btn nav-quote-link" href={url("contact.html")} title="Get a free consultation">Get a Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

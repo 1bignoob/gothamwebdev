@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../lib/site.js";
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => data.status === "published");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date } = post.data;
+const canonical = `https://www.gothamwebdev.com/blog/${post.id}.html`;
+const metadata = { title, description, canonical, pageKey: "blog", ogType: "article", ogTitle: title, ogDescription: description, ogUrl: canonical, twitterCard: "summary_large_image", twitterTitle: title, twitterDescription: description, breadcrumbs: [{ label: "Home", href: "index.html" }, { label: "Blog", href: "blog/" }, { label: title }] };
+---
+<Base {...metadata}>
+  <main>
+    <section class="page-hero"><div class="container"><h1>{title}</h1><p>{description}</p><p class="section-subtitle">Published {formatDate(date)}</p></div></section>
+    <section><div class="container"><article class="card"><Content /></article></div></section>
+  </main>
+</Base>

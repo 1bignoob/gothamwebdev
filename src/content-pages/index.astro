@@ -1,0 +1,102 @@
+---
+import { url } from "../lib/site.js";
+import ReviewForm from "../components/ReviewForm.astro";
+
+const reviewAppOrigin = (process.env.REVIEW_APP_ORIGIN || "").trim().replace(/\/+$/, "");
+---
+<main>
+  <section class="hero has-gold-divider">
+    <div class="container hero-inner">
+      <h1>
+        <span class="hero-title-lead">Elevating <span class="accent">NYC's</span></span>
+        <span class="hero-title-tail">Online Presence</span>
+      </h1>
+      <p>Custom websites for law firms, local businesses, and growth-focused teams.</p>
+      <p class="hero-cta"><a class="btn" href={url("contact.html")} title="Start your project">Get Started</a></p>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <section class="services-strip" aria-label="Core services">
+    <div class="container cards-grid">
+      <article class="card">
+        <h2>Web Design and Development</h2>
+        <p>Fast, conversion-focused websites tailored for real business outcomes.</p>
+      </article>
+      <article class="card">
+        <h2>SEO and Lead Generation</h2>
+        <p>On-page, local, and technical SEO that drives qualified traffic.</p>
+      </article>
+      <article class="card">
+        <h2>Managed Hosting</h2>
+        <p>Secure, monitored hosting with ongoing performance and uptime support.</p>
+      </article>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  {reviewAppOrigin && (
+    <section class="review-lab" aria-labelledby="review-lab-title">
+      <div class="container review-layout">
+        <div class="review-copy">
+          <p class="review-kicker">Free website review</p>
+          <h2 id="review-lab-title" class="section-title">See What Your <span class="accent">Homepage</span> Is Missing</h2>
+          <p class="section-subtitle">
+            Request a structured website review focused on messaging, conversion clarity, and technical SEO signals.
+          </p>
+          <div class="review-points">
+            <article class="review-point card">
+              <h3>Conversion clarity</h3>
+              <p>We look at offer clarity, CTA strength, and how quickly the page explains what you do.</p>
+            </article>
+            <article class="review-point card">
+              <h3>SEO fundamentals</h3>
+              <p>We flag the structural basics that usually block local visibility and qualified traffic growth.</p>
+            </article>
+            <article class="review-point card">
+              <h3>Practical next steps</h3>
+              <p>You get focused recommendations, not a generic automated dump with no business context.</p>
+            </article>
+          </div>
+        </div>
+
+        <ReviewForm origin={reviewAppOrigin} />
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="container">
+      <h2 class="section-title"><span class="accent">Expert Solutions</span>, Local Focus</h2>
+      <p class="section-subtitle">Built in NYC for law firms and local businesses ready to scale.</p>
+      <div class="feature-grid">
+        <article class="feature-tile">
+          <img src={url("assets/img/office-workspace.jpg")} width="1200" height="800" alt="A modern office workspace" />
+          <div class="feature-copy">
+            <h3>Law Firm Websites</h3>
+            <p>Practice-area focused page structures with clear conversion paths.</p>
+          </div>
+        </article>
+        <article class="feature-tile">
+          <img src={url("assets/img/hero-skyline-1536.webp")} width="1536" height="1024" alt="New York skyline representing local business growth" />
+          <div class="feature-copy">
+            <h3>Local Business Sites</h3>
+            <p>Professional site builds designed to capture local search demand.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule">
+
+  <section class="cta-band">
+    <div class="container">
+      <h2 class="section-title">Ready to Grow Your Online Presence?</h2>
+      <p class="section-subtitle">Let's build something that performs and converts.</p>
+      <a class="btn" href={url("contact.html")} title="Schedule your free consultation">Get a Free Consultation</a>
+    </div>
+  </section>
+</main>
