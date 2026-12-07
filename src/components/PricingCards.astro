@@ -4,7 +4,7 @@ import { recurringPricing } from "../data/marketing.ts";
 ---
 <div class="pricing-layout">
   <div class="pricing-primary-grid">
-    <article class="pricing-card">
+    <a class="pricing-card" href={url("get-a-quote/")} aria-label="Upfront Website: Request a Quote">
       <p class="eyebrow">One-time project</p>
       <h3>Upfront Website</h3>
       <p class="pricing-price">Starting at <strong>$1,495</strong></p>
@@ -16,9 +16,9 @@ import { recurringPricing } from "../data/marketing.ts";
         <li>Performance optimization and website ownership</li>
         <li>Optional hosting and maintenance</li>
       </ul>
-      <a class="btn-outline" href={url("get-a-quote/")}>Request a Quote</a>
-    </article>
-    <article class="pricing-card pricing-card-featured">
+      <span class="btn-outline">Request a Quote</span>
+    </a>
+    <a class="pricing-card pricing-card-featured" href={url("get-a-quote/")} aria-label="Fully Managed Website: Get Started">
       <p class="eyebrow">Ongoing partnership</p>
       <h3>Fully Managed Website</h3>
       <p class="pricing-price">Starting at <strong>$179</strong><span>/month</span></p>
@@ -31,10 +31,10 @@ import { recurringPricing } from "../data/marketing.ts";
         <li>Ongoing technical support</li>
         <li>12-month minimum commitment</li>
       </ul>
-      <a class="btn" href={url("get-a-quote/")}>Get Started</a>
-    </article>
+      <span class="btn">Get Started</span>
+    </a>
   </div>
-  <div class="pricing-recurring">
+  <a class="pricing-recurring" href={url("pricing/")} aria-label="Support that can grow with you: View complete pricing details">
     <div>
       <p class="eyebrow">Ongoing services</p>
       <h3>Support that can grow with you.</h3>
@@ -48,6 +48,6 @@ import { recurringPricing } from "../data/marketing.ts";
         </div>
       ))}
     </div>
-    <a class="text-link" href={url("pricing/")}>View complete pricing details <span aria-hidden="true">→</span></a>
-  </div>
+    <span class="text-link">View complete pricing details <span aria-hidden="true">→</span></span>
+  </a>
 </div>

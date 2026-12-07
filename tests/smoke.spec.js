@@ -129,6 +129,44 @@ test("paired buttons align and retain spacing when they wrap", async ({ page }, 
   }
 });
 
+test("linked cards are clickable across their full surface", async ({ page }) => {
+  const cases = [
+    { route: "", selector: ".solution-card", target: "services/web-design/" },
+    { route: "", selector: ".home-service-grid .service-card", target: "services/web-design/" },
+    { route: "", selector: ".portfolio-card", target: "portfolio/abco-guys/" },
+    { route: "", selector: ".pricing-card", target: "get-a-quote/" },
+    { route: "", selector: ".pricing-recurring", target: "pricing/" },
+    { route: "", selector: ".industry-card", target: "industries/contractors/" },
+    { route: "services/", selector: ".service-card", target: "services/web-design/" },
+    { route: "industries/", selector: ".industry-card", target: "industries/contractors/" },
+    { route: "areas-we-serve/brooklyn/", selector: ".service-card", target: "services/web-design/" },
+    { route: "portfolio/", selector: ".portfolio-card", target: "portfolio/abco-guys/" },
+    { route: "portfolio/abco-guys/", selector: ".portfolio-card", target: "portfolio/arden-law/" },
+    { route: "pricing/", selector: ".pricing-card", target: "get-a-quote/" },
+    { route: "blog/", selector: ".cards-grid > .card", target: "blog/how-to-structure-service-pages-for-local-seo/" },
+  ];
+
+  for (const { route, selector, target } of cases) {
+    await page.goto(new URL(route, baseURL).href);
+    const cards = page.locator(selector);
+    expect(await cards.count(), `${route} ${selector}`).toBeGreaterThan(0);
+    const invalidCards = await cards.evaluateAll((elements) => elements
+      .filter((element) => element.tagName !== "A" || !element.getAttribute("href") || element.querySelector("a, button, input, select, textarea"))
+      .map((element) => element.outerHTML.slice(0, 200)));
+    expect(invalidCards, `${route} ${selector}`).toEqual([]);
+    await expect(cards.first()).toHaveAttribute("href", new URL(target, baseURL).pathname);
+    await cards.first().click({ position: { x: 8, y: 8 } });
+    await expect(page).toHaveURL(new URL(target, baseURL).href);
+  }
+
+  await page.goto(baseURL);
+  const card = page.locator(".solution-card").first();
+  await card.focus();
+  await expect(card).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new URL("services/web-design/", baseURL).href);
+});
+
 test("review section is shown only when the service is configured", async ({ page }) => {
   await page.goto(baseURL);
   await expect(page.locator(".review-lab")).toHaveCount(reviewAppOrigin ? 1 : 0);

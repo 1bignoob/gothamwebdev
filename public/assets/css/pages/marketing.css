@@ -109,16 +109,19 @@
 }
 
 .service-card {
+  display: block;
   position: relative;
   min-height: 12.5rem;
   padding: 1.2rem;
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 0.8rem;
   background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  text-decoration: none;
   transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
 }
 
-.service-card:hover {
+.service-card:hover,
+.service-card:focus-visible {
   transform: translateY(-3px);
   border-color: rgba(213,174,99,.4);
   background: linear-gradient(145deg, rgba(213,174,99,.09), rgba(255,255,255,.012));
@@ -137,11 +140,7 @@
   line-height: 1.35;
 }
 
-.service-card h3 a {
-  text-decoration: none;
-}
-
-.service-card h3 a span {
+.service-card h3 span {
   color: var(--gold-strong);
   font-size: .8rem;
 }
@@ -348,11 +347,31 @@
   margin-top: 1.5rem;
 }
 
+.portfolio-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
 .portfolio-card {
+  display: block;
+  flex: 1;
   overflow: hidden;
   border: 1px solid rgba(213,174,99,.23);
   border-radius: .9rem;
   background: rgba(255,255,255,.025);
+  text-decoration: none;
+}
+
+.portfolio-card:hover,
+.portfolio-card:focus-visible {
+  border-color: rgba(213,174,99,.55);
+}
+
+.portfolio-live-link {
+  align-self: flex-start;
+  margin: .6rem 1.2rem 0;
+  font-size: .8rem;
 }
 
 .portfolio-card > img {
@@ -412,10 +431,6 @@
   font-size: 1.25rem;
 }
 
-.portfolio-card-copy h3 a {
-  text-decoration: none;
-}
-
 .portfolio-card-copy > p:not(.eyebrow) {
   margin: 0 0 .9rem;
   font-size: .88rem;
@@ -452,6 +467,7 @@
   border: 1px solid rgba(255,255,255,.13);
   border-radius: .9rem;
   background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  text-decoration: none;
 }
 
 .pricing-card-featured {
@@ -520,6 +536,14 @@
   border: 1px solid rgba(255,255,255,.1);
   border-radius: .8rem;
   background: rgba(255,255,255,.02);
+  text-decoration: none;
+}
+
+.pricing-card:hover,
+.pricing-card:focus-visible,
+.pricing-recurring:hover,
+.pricing-recurring:focus-visible {
+  border-color: rgba(213,174,99,.55);
 }
 
 .pricing-recurring h3 {

@@ -269,6 +269,7 @@
 }
 
 .solution-card {
+  display: block;
   position: relative;
   min-height: 16.7rem;
   overflow: hidden;
@@ -276,10 +277,12 @@
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 0.85rem;
   background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  text-decoration: none;
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
 }
 
-.solution-card:hover {
+.solution-card:hover,
+.solution-card:focus-visible {
   transform: translateY(-4px);
   border-color: rgba(213,174,99,.42);
   background: linear-gradient(145deg, rgba(213,174,99,.09), rgba(255,255,255,.015));
@@ -318,7 +321,7 @@
   font-size: 0.88rem;
 }
 
-.solution-card > a {
+.solution-card > .solution-link {
   color: #e7c674;
   font-size: 0.8rem;
   font-weight: 700;

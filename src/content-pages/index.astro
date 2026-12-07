@@ -80,13 +80,13 @@ const homepageServices = [
       </div>
       <div class="solution-grid">
         {solutions.map((solution, index) => (
-          <article class:list={["solution-card", { "solution-card-featured": index === 0 }]}>
-            <span class="solution-index">0{index + 1}</span>
+          <a class:list={["solution-card", { "solution-card-featured": index === 0 }]} href={url(solution.href)} aria-label={`${solution.title} ${solution.label}`}>
+            <span class="solution-index" aria-hidden="true">0{index + 1}</span>
             <span class="solution-arrow" aria-hidden="true">↗</span>
             <h3>{solution.title}</h3>
             <p>{solution.copy}</p>
-            <a href={url(solution.href)} aria-label={`Explore ${solution.label}`}>{solution.label}<span aria-hidden="true"> →</span></a>
-          </article>
+            <span class="solution-link">{solution.label}<span aria-hidden="true"> →</span></span>
+          </a>
         ))}
       </div>
     </div>
