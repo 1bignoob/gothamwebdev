@@ -422,6 +422,28 @@ html.brand-shimmer-ready .brand-text > span {
   }
 }
 
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.button-row > .btn,
+.button-row > .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.15rem;
+  max-width: 100%;
+  text-align: center;
+}
+
+.cta-band .button-row {
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
 .btn,
 .btn-outline {
   display: inline-block;

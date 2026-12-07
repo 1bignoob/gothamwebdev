@@ -90,21 +90,6 @@
   line-height: 1.8;
 }
 
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.home-hero .btn,
-.home-hero .btn-outline {
-  min-height: 3.15rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .hero-service-note {
   margin: 1.35rem 0 0;
   color: #89909d;
@@ -612,11 +597,6 @@
 
 .cta-band .section-subtitle {
   margin: 0.8rem auto 1.5rem;
-}
-
-.cta-band .button-row {
-  justify-content: center;
-  margin-top: 1.4rem;
 }
 
 @media (max-width: 1000px) {

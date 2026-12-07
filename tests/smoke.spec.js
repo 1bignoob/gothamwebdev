@@ -102,6 +102,33 @@ test("clean URLs and mobile navigation work", async ({ page, request }, testInfo
   }
 });
 
+test("paired buttons align and retain spacing when they wrap", async ({ page }, testInfo) => {
+  for (const route of ["", "services/web-design/", "404.html"]) {
+    await page.goto(new URL(route, baseURL).href);
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await page.locator(".button-row").evaluateAll((elements) => elements.map((element) => ({
+      right: element.getBoundingClientRect().right,
+      buttons: Array.from(element.querySelectorAll(".btn, .btn-outline")).map((button) => {
+        const { top, bottom, left, right } = button.getBoundingClientRect();
+        return { top, bottom, left, right };
+      }),
+    })));
+    expect(rows.length, route).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row.buttons, route).toHaveLength(2);
+      const [first, second] = row.buttons;
+      expect(Math.max(first.right, second.right), route).toBeLessThanOrEqual(row.right + 1);
+      if (testInfo.project.name === "desktop" || Math.abs(first.top - second.top) < 1) {
+        expect(Math.abs(first.top - second.top), route).toBeLessThan(1);
+        expect(Math.abs(first.bottom - second.bottom), route).toBeLessThan(1);
+        expect(second.left - first.right, route).toBeGreaterThanOrEqual(12);
+      } else {
+        expect(second.top - first.bottom, route).toBeGreaterThanOrEqual(12);
+      }
+    }
+  }
+});
+
 test("review section is shown only when the service is configured", async ({ page }) => {
   await page.goto(baseURL);
   await expect(page.locator(".review-lab")).toHaveCount(reviewAppOrigin ? 1 : 0);
